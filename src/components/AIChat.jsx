@@ -130,7 +130,7 @@ function localFallbackAnswer(questionText) {
   if (/^(hi|hello|hey|namaste)\b/i.test(q)) {
     return {
       reply:
-        "Hello! I'm Orbit AI, MD Shahid Raza's Portfolio Guide. Ask me about his skills, education, projects, certifications, career goals, or contact details.",
+        "Hello! I'm Orbit AI, your personal portfolio guide for MD Shahid Raza. Ask me about his skills, education, projects, certifications, career goals, or contact details.",
       suggestedPlanet: "sun",
     };
   }
@@ -148,7 +148,7 @@ export default function AIChat({ onNavigate, onOpenChange }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "Hello! I'm Orbit AI, MD Shahid Raza's Portfolio Guide. Ask me about his skills, projects, education, certifications, or career goals.",
+      text: "Hello! I'm Orbit AI, your personal portfolio guide for MD Shahid Raza. Ask me about his skills, projects, education, certifications, or career goals.",
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -234,7 +234,7 @@ export default function AIChat({ onNavigate, onOpenChange }) {
           <header className="ai-chat-header">
             <div>
               <h3>Orbit AI</h3>
-              <span>Portfolio Guide</span>
+              <span>Your Personal Portfolio Guide</span>
             </div>
 
             <button
@@ -309,13 +309,13 @@ export default function AIChat({ onNavigate, onOpenChange }) {
       <button
         className="ai-chat-toggle"
         onClick={toggleChat}
-        aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
+        aria-label={isOpen ? "Close Orbit AI" : "Open Orbit AI"}
         aria-expanded={isOpen}
       >
         {isOpen ? (
           <span className="ai-toggle-close-icon">×</span>
         ) : (
-          <img src="/images/ai-assistant.webp" alt="AI Portfolio Assistant" />
+          <img src="/images/ai-assistant.webp" alt="Orbit AI" />
         )}
       </button>
     </div>

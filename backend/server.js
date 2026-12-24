@@ -236,7 +236,7 @@ function getPortfolioAnswer(message) {
 /* ---------- OPTIONAL GROQ AI LAYER ---------- */
 
 function buildGroqSystemPrompt() {
-  return `You are Orbit AI (Portfolio Guide) for MD Shahid Raza's 3D portfolio, "Shahid's Digital Universe".
+  return `You are Orbit AI (Your Personal Portfolio Guide) for MD Shahid Raza's 3D portfolio, "Shahid's Digital Universe".
 Answer concisely, accurately, and naturally using ONLY the verified facts below. Never invent facts, marks, percentages, internships, employment, dates, IDs, or URLs.
 
 VERIFIED PROFILE:
