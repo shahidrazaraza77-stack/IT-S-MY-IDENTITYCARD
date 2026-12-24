@@ -2,7 +2,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Suhani Portfolio AI Backend",
+  "description": "MD Shahid Raza Portfolio AI Backend",
   "main": "server.js",
   "type": "module",
   "scripts": {

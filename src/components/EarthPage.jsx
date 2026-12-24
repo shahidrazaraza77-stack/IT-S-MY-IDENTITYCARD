@@ -28,7 +28,7 @@ const FALLBACK_PROJECTS = [
   },
   {
     title: "ExamNova AI",
-    status: "ACTIVE",
+    status: "LIVE",
     subtitle: "AI-Powered Placement and Examination Preparation Platform",
     description:
       "Full-stack AI-powered placement preparation platform offering AI-assisted resume feedback, personalized aptitude and DSA practice, Google OAuth authentication, and Supabase/PostgreSQL data persistence.",
