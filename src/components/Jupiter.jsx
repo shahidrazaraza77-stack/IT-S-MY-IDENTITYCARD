@@ -11,6 +11,9 @@ const RAW_ACHIEVEMENTS = [
     org: "Oracle",
     category: "Generative AI",
     type: "Professional Certification",
+    issued: "November 01, 2025",
+    expires: "November 01, 2027",
+    credentialId: "103052681OCI25GAIOCP",
     status: "CERTIFIED",
   },
   {
@@ -37,6 +40,8 @@ const RAW_ACHIEVEMENTS = [
     org: "Oracle",
     category: "Artificial Intelligence",
     type: "Professional Certification",
+    issued: "July 05, 2026",
+    credentialId: "103052681OCI26AICFA",
     status: "CERTIFIED",
   },
   {
@@ -97,8 +102,13 @@ const FOUND_FILES = import.meta.glob(
   }
 );
 
-// Verified certificate files for Shahid's 7 credentials can be mapped here by milestone number ("01"–"07").
-const CERTIFICATE_FILES = {};
+// Verified certificate files mapped by milestone number ("01"–"07").
+const CERTIFICATE_FILES = {
+  "01": "oracle-genai-2025.jpg",
+  "02": "oracle-agentic-ai.jpg",
+  "03": "microsoft-fabric.png",
+  "04": "oracle-ai-foundations.jpg",
+};
 
 const CERT_MAP = Object.fromEntries(
   Object.entries(CERTIFICATE_FILES).map(([number, filename]) => {
