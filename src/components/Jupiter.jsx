@@ -71,6 +71,15 @@ const RAW_ACHIEVEMENTS = [
     credentialId: "dnC4Rk9WKqxTB4ZF3",
     status: "COMPLETED",
   },
+  {
+    title: "Deloitte: Data Analytics Job Simulation",
+    org: "Deloitte",
+    category: "Data Analytics",
+    type: "Job Simulation",
+    issued: "June 26, 2026",
+    credentialId: "691f7621d0bc3ccda464248a",
+    status: "COMPLETED",
+  },
 ];
 
 const ACHIEVEMENTS = RAW_ACHIEVEMENTS.map((item, index) => {
@@ -102,12 +111,16 @@ const FOUND_FILES = import.meta.glob(
   }
 );
 
-// Verified certificate files mapped by milestone number ("01"–"07").
+// Verified certificate files mapped by milestone number ("01"–"08").
 const CERTIFICATE_FILES = {
   "01": "oracle-genai-2025.jpg",
   "02": "oracle-agentic-ai.jpg",
   "03": "microsoft-fabric.png",
   "04": "oracle-ai-foundations.jpg",
+  "05": "bcg-data-science.jpg",
+  "06": "tata-data-viz.jpg",
+  "07": "walmart-swe.jpg",
+  "08": "deloitte-data-analytics.jpg",
 };
 
 const CERT_MAP = Object.fromEntries(

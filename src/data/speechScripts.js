@@ -134,7 +134,7 @@ const builders = {
       "I also hold the Microsoft Certified Fabric Data Engineer Associate certification, which reflects my interest in data engineering and building data-driven systems."
     ),
     S(
-      "Beyond professional certifications, I have completed practical job simulations with Boston Consulting Group in Data Science, Tata Group in Generative AI Powered Data Analytics, and Walmart USA in Advanced Software Engineering."
+      "Beyond professional certifications, I have completed practical job simulations with Boston Consulting Group in Data Science, Tata Group in Data Visualisation and Analytics, Walmart USA in Advanced Software Engineering, and Deloitte in Data Analytics."
     ),
     S(
       "These achievements represent my continuous learning across Artificial Intelligence, Generative AI, Agentic AI, data engineering, data science and software development."

@@ -93,6 +93,7 @@ const certifications = [
   "BCG: Data Science Job Simulation",
   "Tata: GenAI Powered Data Analytics Job Simulation",
   "Walmart USA: Advanced Software Engineering Job Simulation",
+  "Deloitte: Data Analytics Job Simulation",
 ];
 
 // Extra Curricular Activities — Saturn
