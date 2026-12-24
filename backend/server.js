@@ -221,14 +221,14 @@ function getPortfolioAnswer(message) {
   if (/^(hi|hello|hey|greetings|namaste)\b/i.test(q) || q.includes("welcome")) {
     return {
       answer:
-        "Hello! I'm the Cosmic Assistant for Shahid's Digital Universe. Ask me about MD Shahid Raza's AI/ML skills, education, projects, certifications, future career roadmap, extracurriculars, or contact details.",
+        "Hello! I'm Orbit AI for Shahid's Digital Universe. Ask me about MD Shahid Raza's AI/ML skills, education, projects, certifications, future career roadmap, extracurriculars, or contact details.",
       planet: "sun",
     };
   }
 
   return {
     answer:
-      "I'm the Cosmic Assistant for Shahid's Digital Universe. Ask me about MD Shahid Raza's technical skills, education, AI/ML projects, certifications, future 2028 roadmap, extracurricular activities, or contact information.",
+      "I'm Orbit AI for Shahid's Digital Universe. Ask me about MD Shahid Raza's technical skills, education, AI/ML projects, certifications, future 2028 roadmap, extracurricular activities, or contact information.",
     planet: null,
   };
 }
@@ -236,7 +236,7 @@ function getPortfolioAnswer(message) {
 /* ---------- OPTIONAL GROQ AI LAYER ---------- */
 
 function buildGroqSystemPrompt() {
-  return `You are the Cosmic Assistant (Portfolio Guide) for MD Shahid Raza's 3D portfolio, "Shahid's Digital Universe".
+  return `You are Orbit AI (Portfolio Guide) for MD Shahid Raza's 3D portfolio, "Shahid's Digital Universe".
 Answer concisely, accurately, and naturally using ONLY the verified facts below. Never invent facts, marks, percentages, internships, employment, dates, IDs, or URLs.
 
 VERIFIED PROFILE:
@@ -321,7 +321,7 @@ async function askGroq(message) {
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
-    service: "Shahid Digital Universe Cosmic Assistant API",
+    service: "Shahid Digital Universe Orbit AI API",
     status: "healthy",
   });
 });
@@ -409,6 +409,6 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(
-    `[Cosmic Assistant API] Listening on 0.0.0.0:${PORT} (${IS_PROD ? "production" : "development"})`
+    `[Orbit AI API] Listening on 0.0.0.0:${PORT} (${IS_PROD ? "production" : "development"})`
   );
 });

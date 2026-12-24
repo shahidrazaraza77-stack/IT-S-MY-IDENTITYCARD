@@ -130,14 +130,14 @@ function localFallbackAnswer(questionText) {
   if (/^(hi|hello|hey|namaste)\b/i.test(q)) {
     return {
       reply:
-        "Hello! I'm Cosmic Assistant, MD Shahid Raza's Portfolio Guide. Ask me about his skills, education, projects, certifications, career goals, or contact details.",
+        "Hello! I'm Orbit AI, MD Shahid Raza's Portfolio Guide. Ask me about his skills, education, projects, certifications, career goals, or contact details.",
       suggestedPlanet: "sun",
     };
   }
 
   return {
     reply:
-      "I'm Cosmic Assistant for Shahid's Digital Universe. Ask me about MD Shahid Raza's skills, education, AI/ML projects, certifications, future 2028 goals, activities, or contact details.",
+      "I'm Orbit AI for Shahid's Digital Universe. Ask me about MD Shahid Raza's skills, education, AI/ML projects, certifications, future 2028 goals, activities, or contact details.",
     suggestedPlanet: null,
   };
 }
@@ -148,7 +148,7 @@ export default function AIChat({ onNavigate, onOpenChange }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "Hello! I'm Cosmic Assistant, MD Shahid Raza's Portfolio Guide. Ask me about his skills, projects, education, certifications, or career goals.",
+      text: "Hello! I'm Orbit AI, MD Shahid Raza's Portfolio Guide. Ask me about his skills, projects, education, certifications, or career goals.",
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -233,7 +233,7 @@ export default function AIChat({ onNavigate, onOpenChange }) {
         <section className="ai-chat-window">
           <header className="ai-chat-header">
             <div>
-              <h3>Cosmic Assistant</h3>
+              <h3>Orbit AI</h3>
               <span>Portfolio Guide</span>
             </div>
 

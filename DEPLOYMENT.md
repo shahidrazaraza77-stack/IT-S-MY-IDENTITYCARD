@@ -1,6 +1,6 @@
 # Deployment Guide — Shahid's Digital Universe
 
-This guide covers running **Shahid's Digital Universe** locally and deploying the **Frontend (Vercel)** and **Cosmic Assistant Backend (Render)**.
+This guide covers running **Shahid's Digital Universe** locally and deploying the **Frontend (Vercel)** and **Orbit AI Backend (Render)**.
 
 ---
 
@@ -45,7 +45,7 @@ npm run dev
 
 ### 4. Test Locally
 * Health check: `GET http://localhost:5000/api/health`
-* Open `http://localhost:5173/`, click the **Cosmic Assistant** robot in the bottom-right corner, and ask a question (e.g. `"Explain his AI/ML projects."`).
+* Open `http://localhost:5173/`, click the **Orbit AI** robot in the bottom-right corner, and ask a question (e.g. `"Explain his AI/ML projects."`).
 
 ---
 
@@ -67,7 +67,7 @@ npm run dev
    | `GROQ_API_KEY` | *(optional)* | Private Groq API key for LLM replies |
    | `GROQ_MODEL` | `llama-3.1-8b-instant` | Optional Groq model override |
    *(Note: Render automatically provides `PORT`.)*
-6. Click **Create Web Service**, inspect the logs for `[Cosmic Assistant API] Listening on 0.0.0.0:...`, and verify `https://<your-render-service>.onrender.com/api/health`.
+6. Click **Create Web Service**, inspect the logs for `[Orbit AI API] Listening on 0.0.0.0:...`, and verify `https://<your-render-service>.onrender.com/api/health`.
 
 ---
 
@@ -82,7 +82,7 @@ npm run dev
 3. Add **Environment Variable** in Vercel:
    * `VITE_API_URL` = `https://<your-render-service>.onrender.com` *(base URL only — do NOT append `/api/chat`)*
    * **Security**: Never add `GROQ_API_KEY` or any `VITE_` secret to Vercel.
-4. Click **Deploy**, open your live `.vercel.app` URL, and test the **Cosmic Assistant** robot.
+4. Click **Deploy**, open your live `.vercel.app` URL, and test the **Orbit AI** robot.
 
 ---
 
