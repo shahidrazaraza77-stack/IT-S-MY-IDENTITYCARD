@@ -15,16 +15,40 @@ function pickVoice(voices) {
     const name = v.name.toLowerCase();
     const lang = v.lang.toLowerCase();
     let s = 0;
-    if (name.includes("natural") || name.includes("online")) s += 6;
-    if (name.includes("google")) s += 4;
-    if (/(aria|jenny|neerja|zira|samantha|libby|sonia|female)/.test(name)) s += 3;
-    if (lang === "en-in") s += 3;
-    else if (lang === "en-gb" || lang === "en-us") s += 2;
-    if (v.localService) s += 1;
+
+    // Strongly prefer natural / neural / Google female voices so desktop & phone match closely
+    if (name.includes("natural") || name.includes("online")) s += 8;
+    if (name.includes("google")) s += 5;
+
+    // Boost known female voice names & Android Google TTS female voice IDs
+    if (
+      /(aria|jenny|neerja|zira|samantha|libby|sonia|karen|moira|tessa|natasha|female|en-in-x-ene|en-in-x-ena|en-us-x-sfg|en-us-x-tpf|en-gb-x-gba|en-gb-x-fis)/.test(
+        name
+      )
+    ) {
+      s += 6;
+    }
+
+    // Penalize known male voice names & Android Google TTS male voice IDs
+    if (
+      /(male|david|mark|daniel|rishi|alex|fred|george|ryan|guy|christopher|eric|roger|steffan|en-in-x-end|en-in-x-enc|en-us-x-iom|en-us-x-iol|en-gb-x-rjs|en-gb-x-gbd)/.test(
+        name
+      )
+    ) {
+      s -= 12;
+    }
+
+    if (lang === "en-in") s += 2;
+    else if (lang === "en-us" || lang === "en-gb") s += 2;
+
+    if (v.localService) s += 0.5;
     return s;
   };
 
-  return [...english].sort((a, b) => score(b) - score(a))[0];
+  return [...english].sort((a, b) => {
+    const diff = score(b) - score(a);
+    return diff !== 0 ? diff : a.name.localeCompare(b.name);
+  })[0];
 }
 
 export default function useVoiceAssistant() {
@@ -134,6 +158,13 @@ export default function useVoiceAssistant() {
 
       const item = sentences[i];
       const u = new SpeechSynthesisUtterance(item.say ?? item.text);
+      if (!voiceRef.current) {
+        const loaded = synth.getVoices();
+        if (loaded.length) {
+          voiceRef.current = pickVoice(loaded);
+          localVoiceRef.current = pickVoice(loaded.filter((v) => v.localService));
+        }
+      }
       const voice = voiceRef.current;
       if (voice) {
         u.voice = voice;
@@ -142,7 +173,7 @@ export default function useVoiceAssistant() {
         u.lang = "en-US";
       }
       u.rate = 0.95;
-      u.pitch = 1;
+      u.pitch = 1.02;
       u.volume = 1;
 
       u.onstart = () => {
