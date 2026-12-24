@@ -318,6 +318,18 @@ async function askGroq(message) {
 
 /* ---------- API ROUTES ---------- */
 
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    service: "Shahid Digital Universe Orbit AI API",
+    status: "running",
+    endpoints: {
+      health: "/api/health",
+      chat: "/api/chat",
+    },
+  });
+});
+
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
