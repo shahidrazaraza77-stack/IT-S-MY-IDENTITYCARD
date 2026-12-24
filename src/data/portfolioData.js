@@ -327,7 +327,7 @@ PLANET_INFO.sun = {
   stats: [
     { value: 3, label: "Projects" },
     { value: 20, suffix: "+", label: "Technical Skills" },
-    { value: 7, label: "Certifications" },
+    { value: certifications.length, label: "Certifications" },
     { value: 2028, label: "Expected Graduation" },
   ],
  legend: PLANET_IDS.map((id) => ({
