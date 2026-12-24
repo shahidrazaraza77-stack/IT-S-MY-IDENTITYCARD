@@ -1,0 +1,497 @@
+
+/* =========================================
+   STAR MAP - DIGITAL UNIVERSE
+   Clean, Large & Responsive
+========================================= */
+
+/* TOGGLE BUTTON */
+
+.starmap-toggle {
+  position: fixed;
+  top: 26px;
+  right: 22px;
+  z-index: 46;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  height: 46px;
+  padding: 0 19px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255, 173, 85, 0.6);
+
+  background: rgba(6, 10, 24, 0.94);
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+
+  transition: all 0.3s ease;
+}
+
+.starmap-toggle span {
+  font-size: 17px;
+}
+
+.starmap-toggle:hover {
+  border-color: #ffad55;
+  background: rgba(255, 153, 55, 0.18);
+  box-shadow: 0 0 20px rgba(255, 163, 65, 0.3);
+}
+
+.starmap-toggle.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================
+   MAIN SIDEBAR
+========================================= */
+
+.starmap {
+  position: fixed;
+  top: 78px;
+  right: 20px;
+  bottom: 85px;
+
+  width: 390px;
+  z-index: 45;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 18px;
+
+  border-radius: 22px;
+
+  color: #fff;
+
+  background: rgba(5, 8, 20, 0.95);
+
+  border: 1px solid rgba(143, 163, 199, 0.35);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 25px rgba(255, 160, 70, 0.035);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translateX(calc(100% + 30px));
+
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease;
+}
+
+.starmap.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.starmap.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(40px);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.sm-head {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 7px 0 12px;
+}
+
+.sm-head span {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+
+  color: #ffad55;
+}
+
+.sm-head h3 {
+  margin: 9px 0 0;
+
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+
+  color: #fff;
+}
+
+/* =========================================
+   PLANET LIST
+========================================= */
+
+.sm-list {
+  list-style: none;
+
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+  gap: 5px;
+  padding: 3px 0;
+  margin: 0;
+}
+
+.sm-list li {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  width: 100%;
+}
+
+/* =========================================
+   PLANET ITEM
+========================================= */
+
+.sm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 0;
+
+  padding: 7px 11px;
+
+  border-radius: 13px;
+  border: 1px solid transparent;
+
+  background: transparent;
+  color: #fff;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sm-item:hover {
+  background: rgba(var(--rgb), 0.13);
+  border-color: rgba(var(--rgb), 0.55);
+  transform: translateX(3px);
+}
+
+.sm-item.is-active {
+  background: rgba(var(--rgb), 0.2);
+  border-color: var(--accent);
+
+  box-shadow: 0 0 16px rgba(var(--rgb), 0.28);
+}
+
+/* =========================================
+   PLANET ORB
+========================================= */
+
+.sm-orb {
+  flex: 0 0 34px;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 13px rgba(var(--rgb), 0.7),
+    inset -4px -4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   PLANET NAME + CATEGORY
+========================================= */
+
+
+/* =========================================
+   STORED CONTENT + PLANET NAME
+========================================= */
+
+.sm-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 9px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* What is stored */
+.sm-text em {
+  display: inline-block;
+  min-width: 0;
+
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+
+  color: var(--accent);
+
+  white-space: normal;
+  line-height: 1.35;
+}
+
+/* Planet name */
+.sm-text strong {
+  display: inline-block;
+  flex-shrink: 0;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Arrow */
+.sm-go {
+  flex-shrink: 0;
+  margin-left: auto;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  color: var(--accent);
+}
+
+/* Short laptop screens */
+@media (max-height: 800px) and (min-width: 721px) {
+  .sm-text em {
+    font-size: 13px;
+  }
+
+  .sm-text strong {
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .sm-text em {
+    font-size: 13px;
+  }
+
+  .sm-text strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sm-text {
+    gap: 5px;
+  }
+
+  .sm-text em {
+    font-size: 11px;
+  }
+
+  .sm-text strong {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   SHORT LAPTOP SCREENS
+========================================= */
+
+@media (max-height: 800px) and (min-width: 721px) {
+  .starmap {
+    top: 68px;
+    bottom: 65px;
+    gap: 7px;
+    padding: 13px;
+  }
+
+  .sm-head {
+    padding: 4px 0 7px;
+  }
+
+  .sm-head span {
+    font-size: 13px;
+  }
+
+  .sm-head h3 {
+    font-size: 21px;
+    margin-top: 6px;
+  }
+
+  .sm-list {
+    gap: 3px;
+  }
+
+  .sm-item {
+    padding: 5px 9px;
+    gap: 10px;
+  }
+
+  .sm-orb {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .sm-text strong {
+    font-size: 15px;
+  }
+
+  .sm-text em {
+    font-size: 12px;
+  }
+
+  .sm-go {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .radar {
+    display: none;
+  }
+
+  .starmap {
+    bottom: 80px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 720px) {
+  .starmap-toggle {
+    top: 10px;
+    left: 10px;
+    right: auto;
+
+    height: 40px;
+    padding: 0 13px;
+  }
+
+  .starmap-toggle b {
+    display: none;
+  }
+
+  .starmap {
+    top: 58px;
+    left: 10px;
+    right: 10px;
+    bottom: 65px;
+
+    width: auto;
+
+    padding: 13px;
+    gap: 8px;
+
+    transform: translateY(-16px);
+  }
+
+  .starmap.is-open {
+    transform: translateY(0);
+  }
+
+  .starmap.is-hidden {
+    transform: translateY(-16px);
+  }
+
+  .sm-head span {
+    font-size: 13px;
+  }
+
+  .sm-head h3 {
+    font-size: 20px;
+  }
+
+  .sm-list {
+    gap: 3px;
+  }
+
+  .sm-item {
+    gap: 9px;
+    padding: 5px 8px;
+  }
+
+  .sm-orb {
+    flex-basis: 29px;
+    width: 29px;
+    height: 29px;
+  }
+
+  .sm-text strong {
+    font-size: 14px;
+  }
+
+  .sm-text em {
+    font-size: 11px;
+  }
+
+  .sm-go {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .starmap {
+    padding: 9px;
+  }
+
+  .sm-item {
+    gap: 7px;
+    padding: 4px 6px;
+  }
+
+  .sm-text {
+    gap: 6px;
+  }
+
+  .sm-text strong {
+    font-size: 13px;
+  }
+
+  .sm-text em {
+    font-size: 10px;
+  }
+
+  .sm-orb {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+}

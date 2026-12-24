@@ -1,0 +1,123 @@
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, #0a1030 0%, #02030a 70%);
+  transition: opacity 0.9s ease;
+}
+
+.loading.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ld-system {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin-bottom: 14px;
+}
+
+.ld-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4, #ff9d2f);
+  box-shadow: 0 0 24px 8px rgba(255, 150, 40, 0.7);
+}
+
+.ld-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(143, 163, 199, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: ldSpin linear infinite;
+}
+
+.ld-orbit i {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #8fd4ff;
+  box-shadow: 0 0 10px #8fd4ff;
+}
+
+.ld-o1 { width: 56px; height: 56px; animation-duration: 2.4s; }
+.ld-o2 { width: 88px; height: 88px; animation-duration: 3.6s; }
+.ld-o3 { width: 120px; height: 120px; animation-duration: 5s; }
+.ld-o4 { width: 150px; height: 150px; animation-duration: 7s; }
+.ld-o2 i { background: #f2b45a; box-shadow: 0 0 10px #f2b45a; }
+.ld-o3 i { background: #ff6a3d; box-shadow: 0 0 10px #ff6a3d; }
+.ld-o4 i { background: #e8d29a; box-shadow: 0 0 10px #e8d29a; }
+
+@keyframes ldSpin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.ld-title {
+  color: #fff;
+  font-size: clamp(14px, 2.6vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.6;
+  text-shadow: 0 0 18px rgba(255, 170, 80, 0.6);
+  animation: ldPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ldPulse {
+  50% { opacity: 0.65; }
+}
+
+.ld-bar {
+  width: min(440px, 80vw);
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ld-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff8a2b, #ffd27a);
+  box-shadow: 0 0 14px rgba(255, 170, 80, 0.9);
+}
+
+.ld-meta {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  color: #aaaac4;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.ld-meta b {
+  color: #fff;
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+
+.ld-file {
+  min-height: 1.2em;
+  color: rgba(170, 170, 196, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}

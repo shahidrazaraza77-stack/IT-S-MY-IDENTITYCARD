@@ -1,0 +1,434 @@
+/* ---------- Voice control bar ---------- */
+.voice-controls {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(6, 10, 24, 0.74);
+  border: 1px solid rgba(var(--rgb), 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 24px rgba(var(--rgb), 0.2);
+}
+
+.voice-controls--note {
+  font-size: 12px;
+  border-radius: 14px;
+  max-width: min(340px, calc(100vw - 48px));
+  color: #aaaac4;
+}
+
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--rgb), 0.35);
+  background: rgba(var(--rgb), 0.1);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.vc-btn:hover:not(:disabled) {
+  background: rgba(var(--rgb), 0.3);
+  box-shadow: 0 0 14px rgba(var(--rgb), 0.5);
+}
+
+.vc-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vc-btn.is-on {
+  border-color: var(--accent);
+}
+
+.vc-ico {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.vc-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.vc-hint {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(6, 10, 24, 0.85);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 18px rgba(var(--rgb), 0.5);
+  animation: hintPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  50% { box-shadow: 0 0 30px rgba(var(--rgb), 0.9); }
+}
+
+/* little equalizer */
+.vc-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  margin-left: 6px;
+}
+
+.vc-eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+
+.vc-eq.is-active i {
+  opacity: 1;
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+.vc-eq.is-active i:nth-child(2) { animation-delay: 0.15s; }
+.vc-eq.is-active i:nth-child(3) { animation-delay: 0.3s; }
+.vc-eq.is-active i:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 18px; }
+}
+
+/* ---------- Caption (sentence highlight) ---------- */
+.voice-caption {
+  position: fixed;
+  left: 24px;
+  bottom: 80px;
+  z-index: 60;
+  width: min(600px, calc(100vw - 48px));
+  padding: 14px 18px 12px;
+  border-radius: 16px;
+  color: #fff;
+  background: rgba(6, 10, 24, 0.74);
+  border: 1px solid rgba(var(--rgb), 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: capIn 0.4s ease both;
+}
+
+/* when the info panel is open on the right, keep the caption on the left */
+.voice-caption--panel {
+  width: min(560px, max(280px, calc(100vw - 640px)));
+}
+
+@keyframes capIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vc-tag {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+
+.vc-line {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.vc-current {
+  margin: 4px -10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(var(--rgb), 0.16);
+  box-shadow: inset 3px 0 0 var(--accent), 0 0 18px rgba(var(--rgb), 0.25);
+  animation: sentenceIn 0.35s ease both;
+}
+
+@keyframes sentenceIn {
+  from { opacity: 0.2; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.vc-progress {
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vc-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+/* ---------- Caption hide / show ---------- */
+.vc-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--rgb), 0.4);
+  background: rgba(var(--rgb), 0.12);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.vc-close:hover {
+  background: rgba(var(--rgb), 0.4);
+  transform: rotate(90deg);
+}
+
+.vc-show {
+  position: fixed;
+  left: 24px;
+  bottom: 80px;
+  z-index: 60;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--rgb), 0.45);
+  background: rgba(6, 10, 24, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  animation: capIn 0.3s ease both;
+  transition: 0.2s;
+}
+
+.vc-show:hover {
+  background: rgba(var(--rgb), 0.3);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  /* controls move to the top-right, icons only */
+  .voice-controls {
+    left: auto;
+    right: 10px;
+    bottom: auto;
+    top: 10px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .vc-label,
+  .vc-divider {
+    display: none;
+  }
+
+  .vc-btn {
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  .vc-hint {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: calc(100% + 8px);
+  }
+
+  .voice-controls--note {
+    right: 10px;
+    top: 10px;
+  }
+
+  /* heading moves down so it does not touch the controls */
+  .universe .portfolio-heading {
+    top: 70px;
+  }
+
+  /* caption: bottom while idle (welcome), top while the panel sheet is open */
+  .voice-caption {
+    left: 12px;
+    width: calc(100vw - 24px);
+    bottom: 64px;
+  }
+
+  .voice-caption--panel {
+    width: calc(100vw - 24px);
+    bottom: auto;
+    top: 58px;
+  }
+
+  .vc-show {
+    left: 12px;
+    bottom: 64px;
+  }
+
+  .vc-prev,
+  .vc-next {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .voice-controls {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    top: auto;
+    right: auto;
+    transform: translateX(-50%);
+    width: calc(100% - 20px);
+    max-width: 520px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 10px;
+    z-index: 1000;
+    max-height: 30vh;
+    overflow-y: auto;
+  }
+
+  .voice-controls .vc-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .voice-controls .vc-label {
+    font-size: 11px;
+  }
+
+  .voice-controls .vc-divider,
+  .voice-controls .vc-eq {
+    display: none;
+  }
+}
+
+.vc-mobile-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vc-extra-controls {
+  display: contents;
+}
+
+.vc-expand-btn {
+  display: none;
+}
+
+.vc-extra-controls {
+  display: contents;
+}
+
+.vc-expand-btn {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .voice-controls {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    top: auto;
+    right: auto;
+    transform: translateX(-50%);
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 9px;
+    box-sizing: border-box;
+    z-index: 1000;
+    border-radius: 16px;
+  }
+
+  .vc-mobile-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .vc-expand-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 21px;
+    cursor: pointer;
+  }
+
+  .vc-extra-controls {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+  }
+
+  .voice-controls.is-expanded .vc-extra-controls {
+    display: flex;
+  }
+
+  .voice-controls .vc-divider,
+  .voice-controls .vc-eq {
+    display: none;
+  }
+
+  .voice-controls .vc-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .voice-controls .vc-label {
+    font-size: 11px;
+  }
+
+  .voice-controls.is-expanded {
+    width: calc(100% - 24px);
+    max-width: 420px;
+  }
+}
+

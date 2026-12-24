@@ -1,0 +1,580 @@
+/* =========================================================
+   NEPTUNE — MOONLIT BLUE TEMPLE
+   Blue stone walls lit by two candles, icy glowing title,
+   glass buttons and glass contact cards with round logos.
+   Everything is scoped to .theme-neptune / neptune-* / nt-*.
+========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap");
+
+.theme-neptune {
+  /* tileable textures (inline SVG noise) */
+  --nt-grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .04 0 0 0 0 .1 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nt-blotch: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .34 0 0 0 0 .7 0 0 0 1.4 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nt-bricks: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='128'%3E%3Cpath d='M0 .5H160M0 64.5H160M.5 0V64M80.5 64V128' stroke='rgba(2,6,20,.7)' stroke-width='2.5' fill='none'/%3E%3Cpath d='M0 3H160M0 67H160' stroke='rgba(140,180,255,.08)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+
+  --nt-glass-bg: linear-gradient(160deg, rgba(70, 95, 160, .5), rgba(28, 44, 92, .6));
+  --nt-glass-line: rgba(160, 190, 255, .32);
+}
+
+/* ---------- page shell (Neptune only) ---------- */
+
+.info-screen.theme-neptune,
+.info-screen.theme-neptune.is-standalone {
+  background: radial-gradient(ellipse at 50% 40%, #16294f 0%, #0b1630 55%, #040813 100%);
+}
+.info-screen.theme-neptune .info-layout,
+.info-screen.theme-neptune .info-bg { background: none; }
+.info-screen.theme-neptune .info-watermark { color: rgba(170, 205, 255, .035); }
+
+.theme-neptune .info-content,
+.theme-neptune .info-content-inner { max-width: none; min-width: 0; }
+
+/* close button */
+.info-screen.theme-neptune .info-close {
+  border: 1px solid var(--nt-glass-line);
+  background: var(--nt-glass-bg);
+  color: #e6efff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.info-screen.theme-neptune .info-close:hover {
+  border-color: rgba(190, 215, 255, .8);
+  box-shadow: 0 0 18px rgba(110, 160, 255, .7);
+}
+
+/* ---------- left panel ---------- */
+
+.info-screen.theme-neptune .info-hero { align-items: center; text-align: center; }
+
+.info-screen.theme-neptune .info-eyebrow {
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: .24em;
+  color: #e6efff;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* icy chrome heading: travelling glint + blinking glow */
+.info-screen.theme-neptune .info-hero h2 {
+  position: relative;
+  align-self: center;
+  width: fit-content;
+  margin: 4px 0 0;
+  font-family: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(46px, 5.6vw, 92px);
+  line-height: 1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-shadow: none;
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #f4fbff 0%, #b5dcff 32%, #4f92dc 58%, #cfe9ff 74%, #3b6db8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 14px rgba(90, 160, 255, .45));
+  animation:
+    neptune-title 6s ease-in-out infinite,
+    neptune-blink 3.4s ease-in-out infinite;
+}
+
+.info-screen.theme-neptune .info-sub {
+  font-size: 14px;
+  color: #cfdcf5;
+  text-shadow: 0 1px 3px #000;
+}
+
+.info-screen.theme-neptune .info-actions,
+.info-screen.theme-neptune .warp { justify-content: center; }
+
+/* ---------- glass buttons ---------- */
+
+.info-screen.theme-neptune .btn,
+.info-screen.theme-neptune .warp-btn {
+  position: relative;
+  border: 1px solid var(--nt-glass-line);
+  border-radius: 7px;
+  color: #e6efff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+  background: var(--nt-glass-bg);
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 3px 9px rgba(0, 0, 0, .5);
+  transition: filter .25s, transform .25s, box-shadow .25s, border-color .25s;
+}
+.info-screen.theme-neptune .btn:hover,
+.info-screen.theme-neptune .warp-btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+  border-color: rgba(190, 215, 255, .75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 18px rgba(110, 160, 255, .55), 0 4px 10px rgba(0, 0, 0, .55);
+}
+.info-screen.theme-neptune .warp-btn small { color: #c3d3f2; }
+.info-screen.theme-neptune .warp-btn b { color: #fff; }
+
+/* Previous / Next boxes */
+.info-screen.theme-neptune .warp { gap: 14px; }
+.info-screen.theme-neptune .warp-btn {
+  min-width: 150px;
+  min-height: 54px;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.info-screen.theme-neptune .warp-btn small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.info-screen.theme-neptune .warp-btn b { font-size: 15px; }
+
+/* ---------- contact area ---------- */
+
+.neptune-contact {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 34px 24px 110px;
+  box-sizing: border-box;
+  color: #eef4ff;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+.neptune-contact *, .neptune-contact *::before, .neptune-contact *::after { box-sizing: border-box; }
+.neptune-contact a { color: inherit; text-decoration: none; }
+.neptune-contact :focus-visible { outline: 2px solid #9cc4ff; outline-offset: 3px; }
+
+.neptune-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: .3px;
+  color: #dbe7ff;
+  text-shadow: 0 1px 3px #000;
+}
+.neptune-pin {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #f0c46e;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 1px 2px #000);
+}
+
+/* ---------- 2 x 2 grid ---------- */
+
+.neptune-intro {
+  max-width: 680px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: -4px 0 4px;
+}
+
+.neptune-intro p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #cfe0ff;
+}
+
+.neptune-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 22px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.neptune-slot:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: 370px;
+  width: 100%;
+  justify-self: center;
+}
+
+.neptune-slot {
+  position: relative;
+  container-type: inline-size;
+  animation: neptune-rise 1s calc(var(--i) * .2s + .15s) cubic-bezier(.2, .75, .25, 1) backwards;
+}
+
+/* glass card: lifts up on hover */
+.neptune-env {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 350 / 200;
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid var(--nt-glass-line);
+  background: var(--nt-glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 8, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
+  transition: transform .3s cubic-bezier(.2, .8, .3, 1), box-shadow .3s, border-color .3s, background .3s;
+}
+.neptune-slot:hover .neptune-env,
+.neptune-slot:focus-within .neptune-env {
+  transform: translateY(-14px);
+  border-color: rgba(190, 215, 255, .8);
+  background: linear-gradient(160deg, rgba(90, 120, 195, .58), rgba(34, 54, 110, .68));
+  box-shadow: 0 26px 36px rgba(0, 0, 8, .6), 0 0 26px rgba(110, 160, 255, .5), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+/* ---------- round logo medallions ---------- */
+
+.neptune-medal {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: 31%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .5), inset 0 2px 3px rgba(255, 255, 255, .28), inset 0 -4px 8px rgba(0, 0, 40, .35);
+  transition: filter .3s;
+}
+.neptune-slot:hover .neptune-medal { filter: brightness(1.15) drop-shadow(0 0 12px rgba(120, 170, 255, .7)); }
+
+.neptune-medal.is-email {
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .96), rgba(220, 232, 255, .85) 60%, rgba(165, 190, 240, .82));
+}
+.neptune-medal.is-linkedin {
+  color: #ffffff;
+  background: radial-gradient(circle at 35% 28%, #4da3ff, #0a66c2 55%, #004182);
+}
+.neptune-medal.is-github {
+  color: #ffffff;
+  background: radial-gradient(circle at 35% 28%, #8b6fc9, #6e5494 55%, #2b1e42);
+}
+.neptune-medal.is-instagram {
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.neptune-ico {
+  width: 58%;
+  height: 58%;
+  fill: currentColor;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 30, .35));
+}
+.is-github .neptune-ico, .is-instagram .neptune-ico { width: 60%; height: 60%; }
+.is-email .neptune-ico { width: 64%; height: 64%; }
+
+/* ---------- text + actions ---------- */
+
+.neptune-info {
+  position: absolute;
+  left: 5%;
+  right: 25%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3em;
+  min-width: 0;
+  text-align: center;
+}
+.neptune-email .neptune-info { right: 31%; }
+.neptune-email .neptune-info strong { font-size: clamp(11.5px, 3.6cqw, 16px); }
+.neptune-info small {
+  font-size: clamp(10px, 3cqw, 13px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #bcd2fb;
+  text-shadow: 0 1px 2px #000, 0 0 10px rgba(110, 160, 255, .7);
+}
+.neptune-info strong {
+  font-size: clamp(13px, 4.4cqw, 20px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px #000, 0 0 12px rgba(120, 170, 255, .5);
+}
+
+.neptune-action {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  padding: .5em 1em;
+  border: 1px solid var(--nt-glass-line);
+  border-radius: 7px;
+  background: rgba(40, 62, 120, .7);
+  color: #e6efff;
+  font: clamp(10px, 3cqw, 13px) inherit;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 6px rgba(0, 0, 0, .5);
+  transition: filter .25s, box-shadow .25s, border-color .25s;
+}
+.neptune-action:hover {
+  filter: brightness(1.3);
+  border-color: rgba(190, 215, 255, .85);
+  box-shadow: 0 0 14px rgba(110, 160, 255, .8);
+}
+.neptune-action.is-done { animation: neptune-pop .35s ease; }
+.neptune-round {
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 8.5cqw, 38px);
+  height: clamp(30px, 8.5cqw, 38px);
+  padding: 0;
+}
+.neptune-open-ico {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- resume: glass pill with diamond ends ---------- */
+
+.neptune-resume {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 16px;
+  padding: 12px 38px;
+  border: 2px solid rgba(130, 175, 255, .85);
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #eaf3ff;
+  text-shadow: 0 1px 2px #000, 0 0 12px rgba(120, 175, 255, .9);
+  background: linear-gradient(180deg, rgba(40, 70, 140, .85), rgba(15, 30, 75, .9));
+  box-shadow: inset 0 0 0 3px rgba(10, 20, 55, .8), inset 0 0 0 4px rgba(130, 175, 255, .35), 0 0 18px rgba(90, 150, 255, .45), 0 6px 14px rgba(0, 0, 0, .6);
+  transition: filter .25s, transform .25s, box-shadow .25s;
+}
+.neptune-resume::before,
+.neptune-resume::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: #a9ccff;
+  box-shadow: 0 0 8px rgba(120, 175, 255, .9);
+  transform: translateY(-50%) rotate(45deg);
+}
+.neptune-resume::before { left: -6px; }
+.neptune-resume::after { right: -6px; }
+.neptune-resume:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+  box-shadow: inset 0 0 0 3px rgba(10, 20, 55, .8), inset 0 0 0 4px rgba(170, 205, 255, .6), 0 0 28px rgba(110, 165, 255, .8), 0 6px 14px rgba(0, 0, 0, .6);
+}
+.neptune-dl {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #dcebff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   THE TEMPLE (portalled into the panel background)
+========================================================= */
+
+.neptune-backdrop { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.neptune-backdrop > * { position: absolute; }
+
+/* back wall: bricks + stone grain + blue tonal blotches */
+.nt-wall {
+  inset: 0;
+  background:
+    var(--nt-blotch),
+    var(--nt-grain),
+    var(--nt-bricks),
+    linear-gradient(180deg, #0a1530, #12254a 45%, #0b1730);
+  background-size: 700px 700px, 260px 260px, 160px 128px, auto;
+}
+
+/* cold moonlight falling from above */
+.nt-moon {
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 0%, rgba(110, 160, 255, .26), transparent 70%);
+}
+
+/* carved beam across the top */
+.nt-lintel {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 10, .45) 46px 49px, rgba(140, 180, 255, .09) 49px 50px),
+    var(--nt-grain),
+    linear-gradient(180deg, #060c1c, #17284a);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .65), inset 0 -3px 0 rgba(140, 180, 255, .12);
+}
+
+/* pillars */
+.nt-pillar {
+  top: 0;
+  bottom: 0;
+  width: 8.5%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 118px, rgba(0, 0, 10, .55) 118px 121px, rgba(140, 180, 255, .12) 121px 122px),
+    var(--nt-grain),
+    linear-gradient(90deg, #070d20, #2a3d66 38%, #4a6193 55%, #17233f 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 10, .6);
+}
+.nt-pillar.is-left { left: 0; box-shadow: 8px 0 22px rgba(0, 0, 0, .6), inset 0 0 40px rgba(0, 0, 10, .6); }
+.nt-pillar.is-right {
+  right: 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 118px, rgba(0, 0, 10, .55) 118px 121px, rgba(140, 180, 255, .12) 121px 122px),
+    var(--nt-grain),
+    linear-gradient(270deg, #070d20, #2a3d66 38%, #4a6193 55%, #17233f 100%);
+  box-shadow: -8px 0 22px rgba(0, 0, 0, .6), inset 0 0 40px rgba(0, 0, 10, .6);
+}
+
+/* floor of worn flagstones in perspective */
+.nt-floor {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #080f22, #1b2d52);
+  box-shadow: inset 0 14px 22px rgba(0, 0, 10, .6);
+}
+.nt-floor-grid {
+  position: absolute;
+  left: -50%;
+  top: 0;
+  width: 200%;
+  height: 500%;
+  transform-origin: 50% 0;
+  transform: perspective(380px) rotateX(64deg);
+  background: var(--nt-grain), var(--nt-bricks);
+  background-size: 260px 260px, 240px 192px;
+  opacity: .75;
+}
+
+/* stone ledges holding the candles */
+.nt-ledge {
+  bottom: 0;
+  height: 27%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 60px, rgba(0, 0, 10, .5) 60px 62px),
+    var(--nt-grain),
+    linear-gradient(180deg, #6379a6 0 7px, #34466d 7px, #141e38);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, .55);
+}
+.nt-ledge.is-left { left: 0; width: 13%; }
+.nt-ledge.is-right { right: 0; width: 14%; }
+
+/* candle: wax body + wick + brass dish */
+.nt-candle {
+  position: absolute;
+  bottom: 100%;
+  width: 14px;
+  height: var(--h);
+  transform: translateX(-50%);
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #bfae86, #f3e6c4 40%, #fff4d8 55%, #cfbd8c);
+  box-shadow: 0 0 14px rgba(255, 170, 70, .35), 2px 0 3px rgba(0, 0, 0, .4);
+}
+.nt-candle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffd9a0, #e8b46a 60%, #b8884a);
+}
+.nt-candle::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 4px;
+  height: 18px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #fff1cf, #d7c597);
+}
+.nt-flame-pt { position: absolute; left: 0; top: 0; width: 2px; height: 2px; pointer-events: none; }
+.nt-candle .nt-flame-pt { left: 50%; top: -5px; }
+
+.nt-wick {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 1.6px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #0d0603, #3a2410);
+}
+.nt-dish {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 38px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f0cf8a, #9a6a2e 55%, #5a3612);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 240, 190, .6);
+}
+
+/* dark blue edges: only the candles and moon light the room */
+.nt-vignette {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 72% 66% at 50% 48%, transparent 35%, rgba(2, 5, 16, .55) 72%, rgba(1, 3, 10, .9) 100%),
+    linear-gradient(180deg, rgba(0, 0, 8, .45), transparent 24%);
+}
+
+/* the fire itself */
+.nt-fire { inset: 0; width: 100%; height: 100%; }
+
+/* ---------- keyframes ---------- */
+
+@keyframes neptune-rise { from { opacity: 0; transform: translateY(46px) scale(.94); filter: blur(6px); } }
+@keyframes neptune-title { 0%, 35% { background-position: 150% 0, 0 0; } 100% { background-position: -50% 0, 0 0; } }
+@keyframes neptune-pop { 50% { transform: scale(1.15); } }
+
+/* CONTACT blink: glow pulses with a quick neon-style flicker */
+@keyframes neptune-blink {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 14px rgba(90, 160, 255, .45)); }
+  40% { opacity: 1; filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 28px rgba(110, 175, 255, .95)); }
+  44% { opacity: .55; filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 6px rgba(90, 160, 255, .25)); }
+  47% { opacity: 1; filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 32px rgba(130, 190, 255, 1)); }
+  50% { opacity: .75; filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 10px rgba(90, 160, 255, .35)); }
+  54% { opacity: 1; filter: drop-shadow(0 2px 0 #0b2347) drop-shadow(0 4px 6px rgba(0, 0, 0, .7)) drop-shadow(0 0 24px rgba(110, 175, 255, .85)); }
+}
+
+/* ---------- responsive ---------- */
+
+@container (max-width: 620px) {
+  .neptune-grid { grid-template-columns: minmax(0, 1fr); max-width: 440px; gap: 22px; }
+}
+
+@media (max-width: 720px) {
+  .info-screen.theme-neptune .info-hero h2 { font-size: 40px; }
+  .info-screen.theme-neptune .warp-btn { min-width: 130px; min-height: 48px; }
+  .nt-pillar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neptune-contact *,
+  .info-screen.theme-neptune .info-hero h2 { animation: none !important; transition: none !important; }
+}

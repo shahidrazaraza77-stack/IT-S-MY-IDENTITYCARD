@@ -1,0 +1,87 @@
+/* URANUS: FROZEN ICE PROFILE */
+.theme-uranus .info-layout { display: block; width: 100%; min-height: 100%; }
+.theme-uranus .info-content { width: 100%; max-width: none; min-width: 0; padding: 0; overflow: visible; }
+.theme-uranus .info-content-inner { width: 100%; min-height: 100%; max-width: none; padding: 0; }
+
+.uranus-page { position: relative; isolation: isolate; width: 100%; min-height: 100vh; min-height: 100dvh; overflow: hidden; color: #e7f8ff; background: linear-gradient(125deg, #040e19, #092a3d 50%, #04111d); }
+.uranus-page *, .uranus-page *::before, .uranus-page *::after { box-sizing: border-box; }
+.ice-defs { position: absolute; width: 0; height: 0; }
+
+.nebula, .frost, .snow { position: absolute; inset: 0; pointer-events: none; }
+.nebula { z-index: -3; background: radial-gradient(ellipse 45% 12% at 25% 70%, rgba(60,190,190,.28), transparent), radial-gradient(ellipse at 65% 45%, rgba(37,126,165,.3), transparent 55%); }
+.snow { top: -240px; z-index: -2; opacity: .6; background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(3px 3px at 130px 160px, #cdefff, transparent), radial-gradient(1px 1px at 250px 90px, #fff, transparent), radial-gradient(5px 5px at 300px 210px, rgba(255,255,255,.5), transparent); background-size: 320px 240px; animation: snowfall 14s linear infinite; }
+.snow.far { opacity: .3; background-size: 210px 240px; animation-duration: 25s; }
+.flake { position: absolute; z-index: -1; color: #a9dcf2; opacity: .55; pointer-events: none; animation: float 12s ease-in-out infinite; }
+/* Noise-textured frost creeping in from the screen edges */
+.frost { z-index: -1; opacity: .85; mix-blend-mode: screen;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .92 0 0 0 0 1 3 0 0 0 -1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at center, transparent 62%, #000 100%); mask-image: radial-gradient(ellipse 72% 72% at center, transparent 62%, #000 100%); }
+
+.uranus-layout { display: grid; grid-template-columns: minmax(300px, .62fr) minmax(0, 1.38fr); gap: 3vw; align-items: center; min-height: 100vh; min-height: 100dvh; padding: 6vh 4.5vw 7vh; }
+.uranus-side { align-self: start; padding-top: 5vh; text-align: center; min-width: 0; }
+.eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #a9eaff; }
+.title-wrap { position: relative; display: inline-block; margin-top: 18px; padding-bottom: 14px; }
+.title-wrap h1 { margin: 0; font: 900 clamp(46px, 5.4vw, 80px)/.95 "Trebuchet MS", sans-serif; background: linear-gradient(#fff 30%, #9bdcf5); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(150,225,255,.6)); }
+.title-wrap .icicles { top: calc(100% - 17px); }
+.subtitle { margin: 8px 0 24px; font-size: 13px; color: #a9c8d8; }
+.controls, .planet-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.planet-nav { flex-wrap: nowrap; }
+
+/* ICE SURFACES */
+.ice { position: relative; isolation: isolate; border: 0; color: inherit; background: linear-gradient(145deg, rgba(170,228,250,.22), rgba(10,42,64,.62) 45%, rgba(55,125,158,.35)); font: inherit; touch-action: manipulation; }
+.ice > :not(.ice-skin, .icicles, .fractures) { position: relative; z-index: 2; }
+.ice-skin { position: absolute; inset: -3px; border-radius: inherit; pointer-events: none; border: 4px solid rgba(200,241,255,.6); box-shadow: inset 0 0 10px 3px rgba(210,246,255,.55), 0 0 12px rgba(139,220,255,.45); filter: url(#ice-rough-small); }
+.icicles { position: absolute; left: 4%; top: calc(100% - 2px); width: 92%; pointer-events: none; }
+.icicles path { fill: url(#icicle-fill); }
+button.ice { cursor: pointer; transition: transform .25s, filter .25s; }
+button.ice:hover { transform: translateY(-2px); filter: brightness(1.15); }
+button.ice:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.ice-button { padding: 10px 16px; border-radius: 14px; font-size: 11px; }
+.nav-card { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 10px 12px; border-radius: 14px; }
+.nav-name { display: flex; flex: 1; flex-direction: column; text-align: left; }
+.nav-name.right { text-align: right; }
+.nav-name small { font-size: 9px; letter-spacing: 1px; color: #a8d6e8; }
+.orb { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; }
+.orb.neptune { background: radial-gradient(circle at 35% 30%, #a8d8ff, #2d6fd2 55%, #0b1f55); box-shadow: 0 0 10px #4b9cff; }
+.nav-card .orb.saturn { position: relative; background: radial-gradient(circle at 35% 30%, #fff1cf, #b89b72 60%, #4c3c28); }
+.saturn::after { content: ""; position: absolute; inset: 35% -32%; border: 2px solid #d9c9a8; border-radius: 50%; transform: rotate(-22deg); }
+
+.panel-wrap { min-width: 0; animation: frostForm 1.1s 2.1s ease backwards; }
+.panel { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 78vh; padding: 34px 34px 24px; border-radius: 26px; box-shadow: inset 0 0 70px rgba(116,208,241,.18), 0 25px 60px rgba(0,0,0,.45); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
+.panel > .ice-skin { inset: -9px; border-width: 13px; border-color: rgba(185,232,252,.45); box-shadow: inset 0 0 26px 8px rgba(215,247,255,.55), inset 0 0 4px 1px #fff, 0 0 26px rgba(139,220,255,.55), 0 0 3px 1px rgba(255,255,255,.7); filter: url(#ice-rough); }
+.panel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(ellipse at 0 0, rgba(225,250,255,.45), transparent 22%), radial-gradient(ellipse at 100% 0, rgba(225,250,255,.3), transparent 20%), radial-gradient(ellipse at 0 100%, rgba(225,250,255,.35), transparent 20%), radial-gradient(ellipse at 100% 100%, rgba(225,250,255,.45), transparent 22%), linear-gradient(115deg, transparent 35%, rgba(255,255,255,.07) 48%, transparent 60%); }
+.panel-content p { margin: 0 0 12px; font-size: clamp(12px, min(1.12vw, 2vh), 16px); line-height: 1.7; text-shadow: 0 1px 4px #02121e; }
+.panel-content b { font-weight: 600; color: #7fe3ff; }
+.pill { display: inline-block; margin-bottom: 12px; padding: 5px 14px; border: 1px solid rgba(196,238,255,.35); border-radius: 20px; background: #12384e; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #bdeeff; }
+.divider { text-align: center; background: linear-gradient(rgba(190,235,255,.35), rgba(190,235,255,.35)) left 11px / 100% 1px no-repeat; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.chip { padding: 8px 14px; border-radius: 12px; font-size: 11px; white-space: nowrap; }
+
+/* FRACTURES: above the ice, below the text */
+.fractures { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.fractures path { fill: none; stroke: rgba(232,251,255,.9); stroke-width: 1.3; stroke-linejoin: bevel; stroke-dasharray: 1; filter: drop-shadow(0 0 4px #7fd8ff); animation: draw .28s ease-out backwards; }
+.fractures path.thin { stroke-width: .7; animation-delay: .1s; }
+.fractures polygon { fill: rgba(205,244,255,.5); stroke: #effcff; stroke-width: .8; animation: burst .6s cubic-bezier(.2,.8,.3,1) forwards; }
+.fractures.is-healing path { animation: mend .85s ease-in forwards; }
+.fractures.is-healing polygon { animation: rejoin .85s ease-in forwards; }
+
+.enter { animation: rise .8s var(--d) ease backwards; }
+@keyframes rise { from { opacity: 0; filter: blur(8px); transform: translateY(14px); } }
+@keyframes frostForm { from { opacity: 0; filter: blur(16px) brightness(2); transform: scale(.96); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes mend { to { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes burst { to { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: .75; } }
+@keyframes rejoin { from { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: .75; } to { transform: none; opacity: 0; } }
+@keyframes snowfall { to { transform: translateY(240px); } }
+@keyframes float { 50% { transform: translateY(18px) rotate(40deg); } }
+
+@media (max-width: 900px) {
+  .uranus-layout { grid-template-columns: minmax(0,1fr); gap: 30px; padding: 30px 18px 60px; }
+  .uranus-side { padding-top: 0; }
+  .panel { min-height: 0; padding: 26px 18px 20px; }
+  .panel-content p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uranus-page * { animation: none !important; transition: none !important; }
+  .fractures polygon, .fractures.is-healing { display: none; }
+}
